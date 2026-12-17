@@ -12,6 +12,11 @@ const PILL_CLASS: Record<TournamentType, string> = {
     "bg-norcal-orange text-white",
 };
 
+const BADGE_LABEL: Record<TournamentType, string> = {
+  "League Challenge": "Challenge",
+  "League Cup": "Cup",
+};
+
 export function EventList({ events, columns = false }: EventListProps) {
   return (
     <ul
@@ -34,7 +39,7 @@ export function EventList({ events, columns = false }: EventListProps) {
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${PILL_CLASS[event.tournamentType]}`}
               >
-                {event.tournamentType}
+                {BADGE_LABEL[event.tournamentType]}
               </span>
             ) : null}
           </div>
