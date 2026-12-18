@@ -255,7 +255,7 @@ function sheetCsvUrl(sheetName?: string): string {
 async function fetchSheetRecords(sheetName?: string): Promise<SheetRow[]> {
   try {
     const res = await fetch(sheetCsvUrl(sheetName), {
-      next: { revalidate: 3600 },
+      cache: "no-store",
       headers: { "User-Agent": "NorCalVGC-Locals/1.0" },
     });
     if (!res.ok) return [];
